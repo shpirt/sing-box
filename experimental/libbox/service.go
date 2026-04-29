@@ -158,7 +158,7 @@ func (w *platformInterfaceWrapper) OpenTun(options *tun.Options, platformOptions
 	if err != nil {
 		return nil, err
 	}
-	options.Name, err = getTunnelName(tunFd)
+	options.Name, err = resolveTunnelName(tunFd, options.Name, platformTunnelName(w.iif), w.iif.UnderNetworkExtension())
 	if err != nil {
 		return nil, E.Cause(err, "query tun name")
 	}
