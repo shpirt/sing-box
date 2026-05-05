@@ -68,7 +68,7 @@ func (w *platformInterfaceWrapper) OpenInterface(options *tun.Options, platformO
 	if err != nil {
 		return nil, err
 	}
-	options.Name, err = getTunnelName(tunFd)
+	options.Name, err = resolveTunnelName(tunFd, options.Name, platformTunnelName(w.iif), w.iif.UnderNetworkExtension())
 	if err != nil {
 		return nil, E.Cause(err, "query tun name")
 	}
